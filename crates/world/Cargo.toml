@@ -1,0 +1,13 @@
+[package]
+name = "foxengine-world"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+foxengine-ecs = { path = "../ecs" }
+foxengine-protocol = { path = "../protocol" }
+parking_lot.workspace = true
+rayon.workspace = true
+uuid.workspace = true

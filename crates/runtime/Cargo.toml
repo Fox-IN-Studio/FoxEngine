@@ -1,0 +1,13 @@
+[package]
+name = "foxengine-runtime"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rayon.workspace = true
+crossbeam.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

@@ -1,0 +1,10 @@
+# FoxEngine - Docker Ignore
+target/
+.git/
+.github/
+*.md
+LICENSE
+.gitignore
+.dockerignore
+dev.ps1
+TODO.md
