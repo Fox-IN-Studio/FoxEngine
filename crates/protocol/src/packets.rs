@@ -199,13 +199,11 @@ impl NetworkSettingsPacket {
     }
 
     pub fn encode(&self) -> Bytes {
-        let mut buf = BytesMut::with_capacity(16);
-        // Protocol 860: compression_threshold should be positive for the client
+        let mut buf = BytesMut::with_capacity(4);
+        // Protocol 860: Only compression_threshold and compression_algorithm
+        // Client throttle fields were added in later protocol versions
         buf.put_i16_le(self.compression_threshold);
         buf.put_u16_le(self.compression_algorithm);
-        buf.put_u8(if self.enable_client_throttle { 1 } else { 0 });
-        buf.put_u8(self.client_throttle_threshold);
-        buf.put_f32_le(self.client_throttle_scalar);
         buf.freeze()
     }
 }

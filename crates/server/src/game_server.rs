@@ -183,18 +183,19 @@ impl GameServer {
         let packet = NetworkSettingsPacket::new(COMPRESSION_THRESHOLD as u16);
         let data = packet.encode();
         
-        tracing::debug!("NetworkSettings packet data: {:?}", data);
+        tracing::info!("NetworkSettings packet data (raw): {:02x?}", data);
         
         // NetworkSettings MUST be sent uncompressed (no batch)
         let game_packet = GamePacket::new(PacketId::NetworkSettings, data);
         let encoded = game_packet.encode();
         
-        tracing::debug!("Sending NetworkSettings (packet ID: 0x{:02x}, size: {} bytes) to {}", 
+        tracing::info!("🔍 Full NetworkSettings packet hex: {:02x?}", encoded);
+        tracing::info!("Sending NetworkSettings (packet ID: 0x{:02x}, size: {} bytes) to {}", 
             encoded[0], encoded.len(), addr);
         
         handle.send_packet(addr, encoded).await?;
         
-        tracing::debug!("Sent NetworkSettings with compression threshold {} to {}", COMPRESSION_THRESHOLD, addr);
+        tracing::info!("✅ NetworkSettings sent! Threshold={}, Algorithm=ZLIB to {}", COMPRESSION_THRESHOLD, addr);
 
         Ok(())
     }
